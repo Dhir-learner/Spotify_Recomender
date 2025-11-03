@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Song Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" fill="#1DB954"/>
+                    <path d="M17 10C14 8 10 8 7 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M16 13C13.5 11.5 10.5 11.5 8 13" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M15 16C13 15 11 15 9 16" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <h1>Spotify Recommender</h1>
+            </div>
+            <p class="subtitle">Discover your next favorite song using AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Find Your Recommendations</h2>
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search for a song or artist..."
+                        autocomplete="off"
+                    >
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+                
+                <div class="controls">
+                    <label for="numRecommendations">Number of recommendations:</label>
+                    <select id="numRecommendations" class="select-input">
+                        <option value="3">3</option>
+                        <option value="5" selected>5</option>
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                    </select>
+                </div>
+
+                <button id="recommendBtn" class="btn-primary">Get Recommendations</button>
+            </section>
+
+            <!-- Selected Song Display -->
+            <section id="selectedSongSection" class="selected-song-section" style="display: none;">
+                <h3>Selected Song</h3>
+                <div id="selectedSong" class="selected-song-card"></div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Finding perfect recommendations...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <!-- Recommendations Display -->
+            <section id="recommendationsSection" class="recommendations-section" style="display: none;">
+                <h2>Recommended Songs</h2>
+                <div id="recommendations" class="recommendations-grid"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Machine Learning KNN Algorithm</p>
+            <p class="footer-note">© 2025 Spotify Recommender System</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

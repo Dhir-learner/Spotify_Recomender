@@ -1,0 +1,425 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --spotify-green: #1DB954;
+    --spotify-dark: #191414;
+    --spotify-light: #282828;
+    --spotify-lighter: #404040;
+    --text-white: #FFFFFF;
+    --text-gray: #B3B3B3;
+    --error-red: #E74C3C;
+    --success-green: #2ECC71;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #191414 0%, #282828 100%);
+    color: var(--text-white);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(29, 185, 84, 0.1);
+    border-radius: 20px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--spotify-green);
+    text-shadow: 0 0 20px rgba(29, 185, 84, 0.3);
+}
+
+.subtitle {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px 0;
+}
+
+.search-section {
+    background: var(--spotify-light);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.search-section h2 {
+    margin-bottom: 25px;
+    color: var(--spotify-green);
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.search-container {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1rem;
+    border: 2px solid var(--spotify-lighter);
+    border-radius: 50px;
+    background: var(--spotify-dark);
+    color: var(--text-white);
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.search-input:focus {
+    border-color: var(--spotify-green);
+    box-shadow: 0 0 20px rgba(29, 185, 84, 0.2);
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--spotify-dark);
+    border-radius: 15px;
+    margin-top: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    padding: 15px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--spotify-lighter);
+    transition: background 0.2s ease;
+}
+
+.search-result-item:hover {
+    background: var(--spotify-lighter);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.result-song-name {
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 3px;
+}
+
+.result-artist {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.controls label {
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+.select-input {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 2px solid var(--spotify-lighter);
+    background: var(--spotify-dark);
+    color: var(--text-white);
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.select-input:focus {
+    border-color: var(--spotify-green);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--spotify-green) 0%, #1ed760 100%);
+    color: var(--text-white);
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px rgba(29, 185, 84, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(29, 185, 84, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Selected Song */
+.selected-song-section {
+    margin-bottom: 30px;
+}
+
+.selected-song-section h3 {
+    color: var(--spotify-green);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.selected-song-card {
+    background: var(--spotify-light);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.selected-song-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 5px;
+}
+
+.selected-song-artist {
+    color: var(--text-gray);
+    font-size: 1rem;
+}
+
+/* Loading Indicator */
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px;
+    border: 4px solid var(--spotify-lighter);
+    border-top: 4px solid var(--spotify-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.error-message {
+    background: rgba(231, 76, 60, 0.2);
+    border-left: 4px solid var(--error-red);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: var(--text-white);
+}
+
+/* Recommendations Section */
+.recommendations-section {
+    margin-top: 30px;
+}
+
+.recommendations-section h2 {
+    text-align: center;
+    color: var(--spotify-green);
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.recommendation-card {
+    background: var(--spotify-light);
+    padding: 25px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.recommendation-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--spotify-green), #1ed760);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(29, 185, 84, 0.2);
+}
+
+.recommendation-card:hover::before {
+    transform: scaleX(1);
+}
+
+.card-number {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    background: rgba(29, 185, 84, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--spotify-green);
+    font-size: 0.9rem;
+}
+
+.card-song-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 8px;
+    padding-right: 40px;
+}
+
+.card-artist {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.card-details {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.card-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--spotify-lighter);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.card-tag.genre {
+    background: rgba(29, 185, 84, 0.2);
+    color: var(--spotify-green);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 1px solid var(--spotify-lighter);
+    color: var(--text-gray);
+}
+
+.footer-note {
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo h1 {
+        font-size: 2rem;
+    }
+    
+    .search-section {
+        padding: 25px;
+    }
+    
+    .recommendations-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--spotify-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--spotify-lighter);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--spotify-green);
+}
