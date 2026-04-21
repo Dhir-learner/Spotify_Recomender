@@ -92,7 +92,7 @@ else:
         
         print("\n" + "=" * 60)
         print("✓ DATASET LOOKS GOOD! You can now run the app:")
-        print("  docker-compose up --build")
+        print("  docker compose up --build")
         print("  OR")
         print("  python app.py")
         print("=" * 60)

@@ -53,12 +53,12 @@ spotify/
 
 1. **Clone or navigate to the project directory**
    ```powershell
-   cd C:\Users\dhirt\Desktop\spotify
+  cd C:\Users\karti\OneDrive\Desktop\All desktop apps\Spotify\Spotify_Recomender
    ```
 
 2. **Build and run with Docker Compose**
    ```powershell
-   docker-compose up --build
+  docker compose up --build
    ```
 
 3. **Access the application**
@@ -68,13 +68,15 @@ spotify/
 4. **Stop the application**
    ```powershell
    # Press Ctrl+C in terminal, then:
-   docker-compose down
+  docker compose down
    ```
 
 **To restart later (without rebuilding):**
 ```powershell
-docker-compose up
+docker compose up
 ```
+
+For a full start-to-end Docker walkthrough, see `DOCKER_GUIDE.md`.
 
 ---
 
@@ -87,7 +89,7 @@ docker-compose up
 
 1. **Navigate to project directory**
    ```powershell
-   cd C:\Users\dhirt\Desktop\spotify
+  cd C:\Users\karti\OneDrive\Desktop\All desktop apps\Spotify\Spotify_Recomender
    ```
 
 2. **Create virtual environment (recommended)**
@@ -226,7 +228,7 @@ Search for songs by name or artist
 | **ML Framework** | scikit-learn 1.3.0 |
 | **Data Processing** | pandas 2.0.3, numpy 1.24.3 |
 | **Containerization** | Docker, Docker Compose |
-| **Web Server** | Flask Development Server |
+| **Web Server** | Gunicorn (Docker), Flask Dev Server (Local) |
 
 ---
 

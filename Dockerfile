@@ -21,8 +21,8 @@ COPY static/ static/
 EXPOSE 5000
 
 # Set environment variables
-ENV FLASK_APP=app.py
 ENV PYTHONUNBUFFERED=1
+ENV PORT=5000
 
-# Run the application with Flask development server (simpler for this use case)
-CMD ["python", "app.py"]
+# Run with Gunicorn for a stable container runtime
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--threads", "4", "--timeout", "120", "app:app"]

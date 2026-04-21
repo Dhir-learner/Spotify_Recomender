@@ -1,37 +1,68 @@
-# Quick Start Guide
+# Quick Start Guide (Windows + Docker)
 
-## Using Docker (Easiest Method)
+## 1. Open Docker Desktop
 
-1. Open PowerShell in this folder
-2. Make sure Docker Desktop is running
-3. Run this command:
-   ```
-   docker-compose up --build
-   ```
-4. Wait for the build to complete
-5. Open your browser to: http://localhost:5000
-6. To stop: Press Ctrl+C and run `docker-compose down`
+1. Start Docker Desktop.
+2. Wait until it shows Docker is running.
 
-## Without Docker
+## 2. Open PowerShell
 
-1. Open PowerShell in this folder
-2. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Run the app:
-   ```
-   python app.py
-   ```
-4. Open your browser to: http://localhost:5000
+Use one of these two options.
 
-## Important Notes
+### Option A: You are inside the project folder
 
-⚠️ The current implementation uses sample data. You'll need to:
-1. Replace the sample_songs in app.py with your actual dataset
-2. Make sure the dataset matches what was used to train knn_recommender.pkl
-3. Update the feature columns to match your dataset
+Run from the folder that contains docker-compose.yml:
 
-## Need Help?
+docker compose up --build
 
-Check the full README.md for detailed instructions and troubleshooting.
+### Option B: You are in the parent folder
+
+Run with explicit compose file path:
+
+docker compose -f .\Spotify_Recomender\docker-compose.yml up --build
+
+## 3. Open the app
+
+Open this URL in browser:
+
+http://localhost:5000
+
+## 4. Stop the app
+
+1. Press Ctrl+C in the same terminal.
+2. Then run:
+
+docker compose down
+
+If you used Option B, run:
+
+docker compose -f .\Spotify_Recomender\docker-compose.yml down
+
+## 5. Start again later
+
+Start without rebuilding:
+
+docker compose up
+
+If you changed code or dependencies, rebuild:
+
+docker compose up --build
+
+## Useful commands
+
+View running containers:
+
+docker ps
+
+View logs:
+
+docker compose logs -f
+
+Clean up unused Docker resources (optional):
+
+docker system prune
+
+## Notes
+
+1. If model loading from knn_recommender.pkl fails, your app rebuilds the KNN model from spotify_tracks.csv automatically.
+2. If port 5000 is busy, change the host side in docker-compose.yml from 5000:5000 to 8080:5000 and open http://localhost:8080.

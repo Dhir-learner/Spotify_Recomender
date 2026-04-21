@@ -24,7 +24,7 @@ The application will automatically:
 
 ### Option 1: Using Docker
 ```powershell
-docker-compose up --build
+docker compose up --build
 ```
 
 ### Option 2: Without Docker
